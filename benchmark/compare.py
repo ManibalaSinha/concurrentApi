@@ -1,12 +1,9 @@
 import time#Imports Python's built-in time module. Why: Needed to access high-precision timers (perf_counter) to measure how fast operations run.
-from concurrent.futures import ThreadPoolExecutor#Imports the ThreadPoolExecutor class.
-#Why: Allows the script to run multiple tasks simultaneously across different threads to simulate concurrent users or requests.
-from app.counter import TaskCounter#Imports a custom TaskCounter class from a local module (app/counter.py).
-#Why: This is the target object being tested to see how it handles concurrent updates.
+from concurrent.futures import ThreadPoolExecutor#Imports the ThreadPoolExecutor class.Allows the script to run multiple tasks simultaneously across different threads to simulate concurrent users or requests.
+from app.counter import TaskCounter#Imports a custom TaskCounter class from a local module (app/counter.py).This is the target object being tested to see how it handles concurrent updates.
 TOTAL = 10000# Sets a constant TOTAL to 10000. Why: Defines the total number of times the counter will be incremented during the test
 WORKERS = 100#Sets a constant WORKERS to 100.Why: Limits the thread pool to 100 concurrent threads, simulating 100 workers trying to update the counter at the exact same time.
-def percentile(values, percentage):#Defines a function that takes a list of numbers (values) and a target percentage (e.g., 95).
-#Why: Used later to calculate tail latency (such as the 95th percentile, or p95).
+def percentile(values, percentage):#Defines a function that takes a list of numbers (values) & target percentage(ex 95). Used later to calculate tail latency (ex 95th percentile, or p95).
     values = sorted(values)#Creates a sorted copy of the values list from smallest to largest. Why: Finding a percentile requires the data to be ordered.
     index = int((percentage / 100) * len(values))#Calculates the position (index) in the sorted list that corresponds to the requested percentage.
 #Why: Finds where the cutoff point lies in the dataset.
@@ -14,8 +11,7 @@ def percentile(values, percentage):#Defines a function that takes a list of numb
 #Why: Prevents an IndexError if percentage is 100 (which would otherwise calculate an index equal to the length of the list).
 def benchmark(strategy):#Defines the main test function taking a strategy parameter (e.g., locking vs. lock-free).
 #Why: Allows running the exact same benchmark across different concurrency strategies to compare them.
-    counter = TaskCounter(strategy=strategy)#Initializes a new TaskCounter instance configured with the given strategy.
-#Why: Creates a fresh counter starting at 0 for each test run.
+    counter = TaskCounter(strategy=strategy)#Initializes a new TaskCounter instance configured with the given strategy.Creates a fresh counter starting at 0 for each test run.
     latencies = []#Initializes an empty list named latencies. Why: Stores the individual execution time of every single increment operation.
     def update(_):#Defines an inner worker function that accepts one dummy argument (_) and ignores it.
 #Why: executor.map() passes an item from range(TOTAL) to the function on every call; _ is a Python convention indicating the value itself isn't needed.
