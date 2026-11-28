@@ -9,7 +9,7 @@ router = APIRouter()# Creates a router. Keeps counter-related API endpoints toge
 
 def increment(request: IncrementRequest):#Defines endpoint function,request Receives client data,IncrementRequest Validates incoming data   
 
-    return counter_service.increment(request.request_id)
+    return counter_service.increment(request.request_id)#counter_service.increment call business logic
 @router.get("")
 def read_counter():
     return counter_service.read()
@@ -19,7 +19,7 @@ def reset_counter():
     return counter_service.reset()
 @router.post("/strategy")
 def change_strategy(strategy: str):
-    try:
+    try:#Executes potentially falling code.
         task_counter.set_strategy(strategy)
         return {
             "message": "Strategy updated",
