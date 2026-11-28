@@ -225,8 +225,6 @@ python benchmark.py
 | Retry behaviour | Bounded retries |
 | Failure handling | Safe recovery and rollback |
 
-*Note: These are project targets. They should only be reported as achieved after the corresponding implementations and tests have been completed.*
-
 ## Engineering Decision-Making
 
 The project emphasizes practical engineering judgment:
