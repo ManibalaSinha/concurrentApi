@@ -1,15 +1,12 @@
 import threading# to run multiple operations concurrently
 class TaskCounter:#to keep related counter operations together
     def __init__(self):#Initializes new taskCounter obj.Every new counter needs initial vaue & synchronization
-        self.counter = 0#cretae counter variable & set to zero. every new counter starts from zero
-        # Synchronization strategies
-        self.lock = threading.Lock()#creates normal thread lock.only 1 thread shd execute protected section at a time.
+        self.counter = 0#cretae counter variable & set to zero. every new counter starts from zero     
+        self.lock = threading.Lock()#creates normal thread lock.only 1 thread shd execute protected section at a time.   # Synchronization strategies
         self.rlock = threading.RLock()#create reentrant lock. allows same thread to acquire same lock more than once.
-        self.semaphore = threading.Semaphore(1)#create semaphore with 1 available permit.allows only one thread to enter protected section at a time.
-        # Store processed request IDs
-        self.processed_requests = set()#create empty set. to remember which requests hav already been processed.  
-        # Select active strategy
-        self.strategy = "lock"#telling TaskCounter obj to use lcok based approach to protect shared data.
+        self.semaphore = threading.Semaphore(1)#create semaphore with 1 available permit.allows only one thread to enter protected section at a time.    
+        self.processed_requests = set()#create empty set. to remember which requests hav already been processed.      # Store processed request IDs 
+        self.strategy = "lock"#telling TaskCounter obj to use lcok based approach to protect shared data.       # Select active strategy
     def reset(self):#defines method to wipe counter;s state back to its initial values.
         with self.lock:#Acquires the lock.Prevents another thread from entering this protected section simultaneously.
             self.counter = 0#cretae counter variable & set to zero. every new counter starts from zero
@@ -34,9 +31,8 @@ class TaskCounter:#to keep related counter operations together
             with self.semaphore:#acquires permit from semaphore before entering blk,& automatically releases it when blk exists.semaphore maintains internal counter.
                 self.counter += 1#adds 1 to shared self.counter variable.performs actual increment while holding semaphore permit.
                 return self.counter #returns updated counter value to caller. Captures & returns value before with blk exists and releases semaphore permit.
-    def increment_once(self, request_id):#Accepts a request ID.Identifies each operation.
-        # Protect both the request ID and counter update
-        with self.lock:#Acquires lock. Protects counter and request records together 
+    def increment_once(self, request_id):#Accepts a request ID.Identifies each operation.    
+        with self.lock:#Acquires lock. Protects counter and request records together     # Protect both the request ID and counter update
             if request_id in self.processed_requests:#Checks whether request exists. Detects duplicate  
                 return self.counter, False#Returns existing count. Avoids a second increment 
             self.counter += 1   #  Increments count. Performs update      
