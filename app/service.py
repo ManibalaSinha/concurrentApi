@@ -11,7 +11,7 @@ class CounterService:#Defines a business logic class. We separate application ru
             "updated": updated        }#Returns a dictionary that FastAPI can convert to JSON.
     def read(self):# Defines a method with no extra parameters to inspect the counter. Creates a clean interface for GET requests that only need to check the current state.
 
-        return { #Calls get_value() on the shared counter and returns the result inside a dictionary.Retrieves the current count without modifying it and structures it consistently for API responses.
+        return { #Calls get_value() on the shared counter & returns the result inside a dictionary.Retrieves the current count without modifying it & structures it consistently for API responses.
 
             "counter": task_counter.get_value()}#Reads the current counter.We don't want every API route to access the internal counter directly.
     def reset(self):#Defines a method to clear the counter. Exposes a controlled way to restart the count (e.g., for admin endpoints or testing).
