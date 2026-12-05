@@ -1,5 +1,5 @@
-import pytest
-from concurrent.futures import ThreadPoolExecutor
+import pytest#to write and run tests.Enables features such as parametrization and test discovery.
+from concurrent.futures import ThreadPoolExecutor#
 from app.counter import TaskCounter
 @pytest.mark.parametrize(
     "strategy",
