@@ -1,11 +1,11 @@
 from pydantic import BaseModel, Field#Imports Pydantic validation tools.We need to validate API request data.BaseModel Provides Pydantic validation.
 class IncrementRequest(BaseModel):#define class and Name of the request model.
-    request_id: str = Field(min_length=1, max_length=100)#request_id Field supplied by the client. Field Adds validation rules.
+    request_id: str = Field(min_length=1, max_length=100)#request_id Field supplied by the client. Field Adds validation rules.where
 class CounterResponse(BaseModel):#Defines the expected response structure.We want to communicate 2 things.
-    counter: int#Defines a field named counter that must be an integer (int). Guarantees that the current count returned by the API is always a whole number.
+    counter: int#Defines a field named counter that must be an integer (int). Guarantees that the current count returned by the API is always a whole number.where
 
-    updated: bool# Defines a field named updated that must be a boolean (True/False).Tells the client whether the counter actually changed during this request ex False if a duplicate request_id was sent).
+    updated: bool# Defines a field named updated that must be a boolean (True/False).where ,Tells the client whether the counter actually changed during this request ex False if a duplicate request_id was sent).
 
 class StrategyRequest(BaseModel):#Defines a model for a synchronization strategy.It can be used when building a configuration API.
-    strategy: str #Defines a required field named strategy that must be a string (str). Captures the name or type of strategy the client is requesting ex "locking" or "atomic").
+    strategy: str #Defines a required field named strategy that must be a string (str).where , Captures the name or type of strategy the client is requesting ex "locking" or "atomic").
 
