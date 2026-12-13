@@ -1,10 +1,10 @@
-import threading#to synchronize access to shared state across multiple threadswhere
-class TaskCounter:#Defines a thread-safe counter that tracks a numeric value and unique processed request IDswhere
-    def __init__(self, strategy="lock"):#Initializes a TaskCounter where,It defaults to using a standard non-reentrant lockwhere
-        self.counter = 0#Stores the current counter value, where, It starts at 0where
-        self.processed_requests = set()#Stores request IDs already processed,where, A set provides fast membership checks and automatically prevents duplicateswhere
-        self.lock = None#Creates a placeholder for the synchronization primitivewhere where,It is replaced during set_strategy()where
-        self.set_strategy(strategy)#Validates the requested strategy and creates the corresponding lockwherewhere
+import threading#to synchronize access to shared state across multiple threads,where
+class TaskCounter:#Defines a thread-safe counter that tracks a numeric value and unique processed request IDs,where
+    def __init__(self, strategy="lock"):#Initializes a TaskCounter where,It defaults to using a standard non-reentrant lock,where
+        self.counter = 0#Stores the current counter value, where, It starts at 0
+        self.processed_requests = set()#Stores request IDs already processed,where, A set provides fast membership checks and automatically prevents duplicates.
+        self.lock = None#Creates a placeholder for the synchronization primitive, where,It is replaced during set_strategy()
+        self.set_strategy(strategy)#Validates the requested strategy and creates the corresponding lock.where
     def set_strategy(self, strategy):#Defines a method for changing the synchronization strategy,where
         allowed = ["lock", "rlock", "semaphore"]#Lists the supported synchronization strategies,where
         if strategy not in allowed:#Checks whether the caller supplied a recognized strategy, where
