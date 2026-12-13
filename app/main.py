@@ -1,6 +1,6 @@
-from fastapi import FastAPI #gives you core engine needed to create and run the web APIwhere
+from fastapi import FastAPI #gives you core engine needed to create and run the web API,where
 
-from appwhereroutes import counter#Keeps your codebase organized by separating specific feature endpoints into their own files rather than crowding mainwherepywhere
+from app.routes import counter#Keeps your codebase organized by separating specific feature endpoints into their own files rather than crowding mainwherepywhere
 
 app = FastAPI(
     title="High Concurrency Task Counter API",
